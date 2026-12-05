@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080F">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rovi & Shadow">
+<title>Rovi &amp; Shadow Studio · Goście</title>
+<meta name="description" content="Wersja dla gości: projekty, publiczna biblioteka, narzędzia i metody.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="../assets/rovi-shadow-192.png">
+<link rel="apple-touch-icon" href="../assets/rovi-shadow-192.png">
+<style>
+:root{--bg:#05080F;--panel:#0C1420;--line:#1B2A3C;--teal:#2FD4C3;--steel:#7FA6C9;--tx:#E6EEF6;--mut:#8DA0B3;--warn:#E0A94A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.grain{position:fixed;inset:0;background:url(../assets/szum.png);opacity:.07;pointer-events:none;z-index:50}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(5,8,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header img{width:40px;height:40px;border-radius:10px}
+header h1{font-size:17px;margin:0;line-height:1.2}
+header small{color:var(--mut);font-size:12px}
+header button{margin-left:auto}
+button,.btn{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);color:#04100F;border-color:var(--teal);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+h2{font-size:22px;margin:8px 0 4px}
+h3{font-size:17px;margin:0 0 4px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 14px}
+.hero{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px;background:var(--panel)}
+.hero img{display:block;width:100%;max-height:200px;object-fit:cover}
+.hero div{padding:14px 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card p{margin:6px 0 10px;color:#C5D2DF;font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--teal);color:var(--teal);margin-right:6px}
+.tag.w{border-color:var(--warn);color:var(--warn)}
+.links a{color:var(--steel);margin-right:12px;font-size:14px;display:inline-block;padding:3px 0}
+a{color:var(--teal)}
+#graph{height:55vh;min-height:320px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,#0B1A2A,#05080F)}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.list{display:grid;gap:8px;margin-top:12px}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--tx);text-decoration:none}
+.item small{color:var(--mut);display:block}
+.item img.th{width:96px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:#000}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs button.on{border-color:var(--teal);color:var(--teal)}
+.how ol{margin:6px 0 0 18px;padding:0;color:#C5D2DF;font-size:15px}
+.how li{margin:3px 0}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:#14110A;border-radius:6px;font-size:14px;color:#E3D3AE;margin:12px 0}
+nav#dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:rgba(5,8,15,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav#dock button{flex:1;border:0;border-radius:0;background:none;padding:10px 4px;font-size:12px;color:var(--mut)}
+nav#dock button b{display:block;font-size:18px;font-weight:400}
+nav#dock button.on{color:var(--teal)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--teal);border-radius:16px 16px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s}
+#sheet.on{transform:none}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px 12px}
+@media(min-width:900px){body{padding-bottom:20px}nav#dock{position:sticky;top:61px;bottom:auto;max-width:980px;margin:0 auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}#sheet{left:auto;right:16px;bottom:16px;width:380px;border-radius:14px;border:1px solid var(--teal);padding-bottom:16px}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header>
+  <img src="../assets/rovi-shadow-192.png" width="40" height="40" alt="Rovi i Shadow">
+  <div><h1>Rovi &amp; Shadow Studio</h1><small>Wersja dla gości</small></div>
+  <button id="btnInstall" hidden>Zainstaluj</button>
+</header>
+<nav id="dock">
+  <button data-v="start" class="on"><b>◆</b>Projekty</button>
+  <button data-v="bibl"><b>◎</b>Biblioteka</button>
+  <button data-v="narz"><b>⬡</b>Narzędzia</button>
+  <button data-v="met"><b>✦</b>Metody</button>
+</nav>
+<main>
+<section id="v-start" class="view on">
+  <div class="hero"><img src="../assets/rovi-shadow-banner.webp" alt="Rovi i Shadow" onerror="this.style.display='none'"><div>
+    <h2>Witajcie w Rovi &amp; Shadow Studio</h2>
+    <p class="meta" style="margin:0">Małe studio treści: UFO i nauka, sci-fi horror, muzyka, historie i aplikacje. Tu widzicie tylko to, co jest publiczne. Dalej możecie korzystać z tych samych narzędzi na własnych kontach.</p>
+  </div></div>
+  <h2>Projekty</h2>
+  <p class="meta">Krótki opis i status każdego z nich.</p>
+  <div class="grid" id="projects"></div>
+  <div class="note">Ta aplikacja nie ma logowania i niczego o was nie zapisuje. Nie prosi o hasła ani klucze dostępu (API). Konta zakładacie sami na oficjalnych stronach narzędzi (zakładka Narzędzia).</div>
+  <h2>Nasze profile</h2>
+  <div class="grid" id="profiles"></div>
+</section>
+
+<section id="v-bibl" class="view">
+  <h2>Biblioteka (mózg)</h2>
+  <p class="meta">Mapa publicznych treści: filmy, Shorty i artykuły. Dotknij węzła, żeby zobaczyć szczegóły i otworzyć. Tylko to, co już opublikowane.</p>
+  <div class="leg"><span><i style="background:#2FD4C3"></i>firma</span><span><i style="background:#7FA6C9"></i>grupa</span><span><i style="background:#E0A94A"></i>film długi</span><span><i style="background:#9B7BEA"></i>Blue Mold</span><span><i style="background:#5C6F82"></i>Short</span><span><i style="background:#E06A8A"></i>artykuł</span></div>
+  <div id="graph" role="img" aria-label="Mapa publicznej biblioteki"></div>
+  <div class="tabs" id="ltabs">
+    <button data-l="longs" class="on">Filmy długie</button><button data-l="bm">Blue Mold</button><button data-l="shorts">Shorty</button><button data-l="articles">Artykuły</button>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="v-narz" class="view">
+  <h2>Twoje narzędzia</h2>
+  <p class="meta">Tych narzędzi używamy my. Każdy z was loguje się na oficjalnej stronie na swoje własne konto. Ta aplikacja tylko linkuje, nie zna waszych haseł.</p>
+  <div class="grid" id="tools"></div>
+  <div class="note">Zasada: hasła i klucze dostępu trzymacie tylko w oficjalnych aplikacjach tych usług. Nie wklejajcie ich do czatów ani do żadnej strony, także tej.</div>
+</section>
+
+<section id="v-met" class="view">
+  <h2>Nasze pomysły i metody</h2>
+  <p class="meta">Krótkie instrukcje, które możecie powtórzyć po swojemu. Same sprawdzone zasady, bez prywatnych danych.</p>
+  <div class="grid how" id="methods"></div>
+</section>
+<footer>Rovi &amp; Shadow Studio · wersja dla gości · dane to statyczna kopia publicznych treści</footer>
+</main>
+<aside id="sheet" aria-live="polite"></aside>
+
+<script src="../lib/cytoscape.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.GOSC;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var YT="https://www.youtube.com/@RoviHere",XX="https://x.com/RoviHere",TT="https://www.tiktok.com/@roviheree",SUNO="https://suno.com/@kkruk93";
+
+var PROJ=[
+ {n:"Rovi Here",tag:"aktywny",d:"Kanał o UFO i nauce. Rovi, szary obserwator z kosmosu, opowiada prawdziwe przypadki z dokumentów. Fakty są wyraźnie oddzielone od teorii. Krótkie Shorty, cotygodniowe filmy długie i artykuły na X.",l:[["YouTube",YT],["X",XX],["TikTok",TT]]},
+ {n:"Blue Mold",tag:"w rozwoju",d:"Uniwersum sci-fi horror. Powieść „Błękitna Pleśń” (Blue Mold), autor: Cal Rennick, jest w przygotowaniu. Do tego muzyka (od akustyki do metalu) i teledyski. Zwiastun książki i teledyski są już publiczne.",l:[["Zwiastun książki","https://youtu.be/YlRJ_-bpS4g"],["Suno",SUNO],["YouTube",YT]]},
+ {n:"Zdzichu",tag:"w produkcji",d:"Historia o maleńkiej bursztynowej kaczce i jej gangu, kręcona jak filmowa przygoda. Osobna firma pod parasolem studia. Na razie bez publicznych odcinków.",l:[]},
+ {n:"Aplikacje",tag:"część gotowa",d:"Małe aplikacje działające w przeglądarce i offline, bez konta: nauka języków, gry. Dodajecie je do ekranu głównego jak zwykłą apkę.",l:[["Rovi Lingo","https://kkruk93-ux.github.io/rovi-lingo/"],["Twirlwood","https://kkruk93-ux.github.io/twirlwood/"],["Nimbus Yard","https://kkruk93-ux.github.io/nimbus-yard/"],["Meadow Pile","https://kkruk93-ux.github.io/triple-tidy/"]]},
+ {n:"Rovi & Shadow Studio",tag:"parasol",d:"Firma nadrzędna. Rovi Here, Blue Mold i Zdzichu to osobne firmy treści pod jej dachem. Ta aplikacja to wersja dla gości.",l:[]}
+];
+var PROF=[["YouTube @RoviHere",YT],["X @RoviHere",XX],["TikTok @roviheree",TT],["Suno kkruk93",SUNO]];
+var TOOLS=[
+ {n:"Grok / Grok Bot",u:"https://grok.com",l:"grok.com",d:"Asystent AI do pomysłów, researchu, skryptów i codziennych zadań. Grok Bot to asystent, który pracuje za was w tle."},
+ {n:"GitHub",u:"https://github.com",l:"github.com",d:"Trzymamy tu kod i darmowe strony (GitHub Pages), np. aplikacje i tę stronę."},
+ {n:"Suno",u:"https://suno.com",l:"suno.com",d:"Generujemy piosenki z własnego tekstu i opisu stylu."},
+ {n:"CapCut",u:"https://www.capcut.com",l:"capcut.com",d:"Montaż wideo na telefonie i laptopie: Shorty, napisy, miniaturki."},
+ {n:"Google Drive",u:"https://drive.google.com",l:"drive.google.com",d:"Wspólne foldery na pliki: wideo, okładki, materiały do pobrania."}
+];
+var METH=[
+ {n:"Short na 10–15 sekund",s:["Jeden przypadek, jedna myśl.","Hak w pierwszej sekundzie: najdziwniejszy fakt albo pytanie.","Koniec łączy się z początkiem (pętla), żeby film chciało się obejrzeć jeszcze raz.","Lektor spokojny i ciepły, napisy zawsze.","Publikuj o stałej porze, np. wieczorem."]},
+ {n:"Zasada UFO: fakty oddzielone od teorii",s:["Zaczynasz od faktów i prawdziwych dokumentów źródłowych (raporty, archiwa).","Potem osobno: teorie.","Teorie spiskowe tylko jako wyraźnie oznaczony dodatek.","Zawsze podajesz źródło. Brak źródła? Mówisz to wprost.","Nic nie dopisujesz od siebie jako faktu."]},
+ {n:"Styl muzyczny Blue Mold: Akustyka → Metal",s:["Zaczynasz cicho, na akustyku (np. 12-strunowa gitara).","W środku utwór przechodzi w metal.","Kończysz szeptanym, akustycznym outro.","Tekst o uczuciach i klimacie, bez wydarzeń z fabuły książki."]},
+ {n:"Piosenka w Suno krok po kroku",s:["Napisz tekst własnymi słowami.","Opisz styl w osobnym polu (gatunek, nastrój, instrumenty) i wyklucz to, czego nie chcesz.","Generuj małymi partiami i słuchaj całości.","Wybierz najlepszą wersję, resztę odrzuć."]},
+ {n:"Film długi raz w tygodniu",s:["Plan: jeden przypadek, rozdziały (chapters) w opisie.","Mocna miniaturka: jedna twarz albo przedmiot, mało tekstu.","Napisy w pliku .srt.","W opisie linki do wszystkich waszych profili.","Zaplanuj publikację z wyprzedzeniem."]},
+ {n:"Opisy i posty",s:["Pisz prosto i naturalnie, w jednym stylu marki.","Każda marka ma swój głos, nie mieszaj ich.","W opisach dawaj linki do swoich profili.","Zwykle po angielsku, jeśli chcesz dotrzeć do świata."]},
+ {n:"Praca z AI bez chaosu",s:["Jedno zadanie naraz.","Proś o źródła i sprawdzaj fakty.","AI szkicuje, ty decydujesz i publikujesz.","Zapisuj zasady w jednym pliku, żeby asystent je pamiętał."]},
+ {n:"Prywatność twórcy",s:["Publikuj anonimowo, jeśli chcesz: bez nazwiska, miasta i adresu.","Do książek możesz użyć pseudonimu.","Konta i hasła zakładasz i trzymasz sam.","Nie wklejaj haseł ani kluczy dostępu do czatów."]}
+];
+
+function card(h){return '<div class="card">'+h+'</div>'}
+document.getElementById("projects").innerHTML=PROJ.map(function(p){
+ return card('<span class="tag'+(p.tag==="w produkcji"?' w':'')+'">'+esc(p.tag)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="links">'+p.l.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a>'}).join("")+'</div>')}).join("");
+document.getElementById("profiles").innerHTML=PROF.map(function(x){return card('<h3>'+esc(x[0])+'</h3><a href="'+x[1]+'" target="_blank" rel="noopener">Otwórz ↗</a>')}).join("");
+document.getElementById("tools").innerHTML=TOOLS.map(function(t){return card('<h3>'+esc(t.n)+'</h3><p>'+esc(t.d)+'</p><a class="btn pri" href="'+t.u+'" target="_blank" rel="noopener">Otwórz '+esc(t.l)+' ↗</a><p class="meta" style="margin:8px 0 0">Zaloguj się na własne konto na oficjalnej stronie.</p>')}).join("");
+document.getElementById("methods").innerHTML=METH.map(function(m){return card('<h3>'+esc(m.n)+'</h3><ol>'+m.s.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol>')}).join("");
+
+/* biblioteka */
+var yt=function(id){return "https://youtu.be/"+id};
+var LISTS={longs:D.longs.map(function(x){return {t:x.t,u:yt(x.id),id:x.id,k:"Film długi"}}),
+ bm:D.bm.map(function(x){return {t:x.t,u:yt(x.id),id:x.id,k:"Blue Mold"}}),
+ shorts:D.shorts.map(function(x){return {t:x.t,u:yt(x.id),id:x.id,k:"Short"}}),
+ articles:D.articles.map(function(x){return {t:x.t,u:x.u,k:"Artykuł na X",s:x.s,img:x.img}})};
+function renderList(k){
+ document.getElementById("list").innerHTML=LISTS[k].map(function(i){
+  var th=i.id?'<img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+i.id+'/mqdefault.jpg">':(i.img?'<img class="th" alt="" src="../'+i.img+'">':'');
+  return '<a class="item" href="'+i.u+'" target="_blank" rel="noopener">'+th+'<span><b>'+esc(i.t)+'</b><small>'+esc(i.k)+(i.s?' · '+esc(i.s):'')+'</small></span></a>'}).join("");
+}
+renderList("longs");
+document.getElementById("ltabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ [].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)});renderList(b.dataset.l)});
+
+var cy=null;
+function buildGraph(){
+ if(cy||typeof cytoscape==="undefined")return;
+ var el=[],ed=[];
+ function n(id,l,c,s,u,x){el.push({data:{id:id,label:l,c:c,s:s,u:u||"",x:x||""}})}
+ function e(a,b){ed.push({data:{id:a+">"+b,source:a,target:b}})}
+ n("root","Rovi & Shadow Studio","#2FD4C3",34);
+ n("rh","Rovi Here","#2FD4C3",24);n("bm","Blue Mold","#2FD4C3",24);n("zd","Zdzichu","#2FD4C3",20);n("ap","Aplikacje","#2FD4C3",20);
+ ["rh","bm","zd","ap"].forEach(function(f){e("root",f)});
+ n("g-l","Filmy długie","#7FA6C9",16);n("g-s","Shorty","#7FA6C9",16);n("g-a","Artykuły X","#7FA6C9",16);n("g-m","Muzyka i wideo","#7FA6C9",16);
+ e("rh","g-l");e("rh","g-s");e("rh","g-a");e("bm","g-m");
+ LISTS.longs.forEach(function(i){n("l"+i.id,i.t,"#E0A94A",8,i.u,"Film długi");e("g-l","l"+i.id)});
+ LISTS.shorts.forEach(function(i){n("s"+i.id,i.t,"#5C6F82",6,i.u,"Short");e("g-s","s"+i.id)});
+ LISTS.bm.forEach(function(i){n("b"+i.id,i.t,"#9B7BEA",9,i.u,"Blue Mold");e("g-m","b"+i.id)});
+ LISTS.articles.forEach(function(i,k){n("a"+k,i.t,"#E06A8A",9,i.u,"Artykuł na X");e("g-a","a"+k)});
+ [["Rovi Lingo","rovi-lingo"],["Twirlwood","twirlwood"],["Nimbus Yard","nimbus-yard"],["Meadow Pile","triple-tidy"]].forEach(function(a){n("p"+a[1],a[0],"#7FA6C9",10,"https://kkruk93-ux.github.io/"+a[1]+"/","Aplikacja");e("ap","p"+a[1])});
+ n("pt","Profile: YouTube, X, TikTok, Suno","#7FA6C9",12,YT,"Profil");e("rh","pt");
+ cy=cytoscape({container:document.getElementById("graph"),elements:el.concat(ed),
+  style:[{selector:"node",style:{"background-color":"data(c)",width:"data(s)",height:"data(s)",label:function(x){return x.data("s")>=14?x.data("label"):""},color:"#E6EEF6","font-size":11,"text-valign":"bottom","text-margin-y":4,"text-wrap":"ellipsis","text-max-width":90,"text-outline-color":"#05080F","text-outline-width":2}},
+   {selector:"edge",style:{width:1,"line-color":"#1F3248",opacity:.8}}],
+  layout:{name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:50,numIter:600,fit:true,padding:20},
+  wheelSensitivity:.3,minZoom:.3,maxZoom:3});
+ cy.on("tap","node",function(ev){var d=ev.target.data();
+  var h='<h3>'+esc(d.label)+'</h3><p class="meta">'+esc(d.x||"Węzeł mapy")+'</p>';
+  if(d.u)h+='<a class="btn pri" href="'+d.u+'" target="_blank" rel="noopener">Otwórz ↗</a> ';
+  h+='<button id="sx">Zamknij</button>';
+  var s=document.getElementById("sheet");s.innerHTML=h;s.classList.add("on");document.getElementById("sx").onclick=function(){s.classList.remove("on")}});
+ cy.on("tap",function(ev){if(ev.target===cy)document.getElementById("sheet").classList.remove("on")});
+}
+
+/* nawigacja */
+function show(v){
+ [].forEach.call(document.querySelectorAll(".view"),function(s){s.classList.toggle("on",s.id==="v-"+v)});
+ [].forEach.call(document.querySelectorAll("#dock button"),function(b){b.classList.toggle("on",b.dataset.v===v)});
+ document.getElementById("sheet").classList.remove("on");
+ if(v==="bibl"){buildGraph();if(cy){cy.resize();cy.fit(undefined,20)}}
+ window.scrollTo(0,0);
+}
+document.getElementById("dock").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.v)});
+
+/* instalacja PWA */
+var dp=null,bi=document.getElementById("btnInstall");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;bi.hidden=false});
+bi.onclick=function(){if(dp){dp.prompt();dp=null;bi.hidden=true}};
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})})}
+})();
+</script>
+</body>
+</html>

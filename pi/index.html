@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Liczba π – poszukiwanie wiadomości (Contact)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0d1117;color:#e6edf3;line-height:1.45}
+main{max-width:1100px;margin:auto;padding:16px}
+h1{font-size:1.5rem;margin:.4rem 0}h2{font-size:1.15rem;margin-top:1.6rem;border-bottom:1px solid #30363d;padding-bottom:4px}
+.muted{color:#8b949e;font-size:.9rem}
+.cards{display:flex;flex-wrap:wrap;gap:10px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;min-width:150px;flex:1}
+.card b{display:block;font-size:1.3rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:6px}
+th,td{border:1px solid #30363d;padding:5px 7px;text-align:right}th{background:#161b22}
+td.l,th.l{text-align:left}
+.wrap{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+figure{margin:0;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:8px}
+figure img{width:100%;image-rendering:pixelated;background:#fff;border-radius:4px}
+figcaption{font-size:.82rem;color:#c9d1d9;margin-top:6px}
+.tag{display:inline-block;padding:1px 6px;border-radius:6px;background:#21262d;font-size:.78rem}
+code{background:#21262d;padding:1px 4px;border-radius:4px;word-break:break-all}
+</style>
+</head>
+<body><main>
+<h1>Liczba π – poszukiwanie ukrytej wiadomości w stylu „Kontaktu” C. Sagana</h1>
+<p class="muted">Projekt badawczy: szukamy w rozwinięciu π (bazy 2, 10, 11 i inne) długich ciągów złożonych tylko z dwóch symboli (zwłaszcza 0 i 1), sprawdzamy, czy ich długość jest półpierwsza, i układamy je w rastry, oceniając podobieństwo do okręgu. Każdy wynik porównujemy z tym, czego oczekujemy dla losowych cyfr. <b>Fakt:</b> nie wiadomo, czy π jest liczbą normalną; dotychczasowe obliczenia nie wykazały żadnej „wiadomości”.</p>
+<p class="muted">Ostatnia aktualizacja: <span id="upd">–</span></p>
+
+<h2>Postęp – ile cyfr przeszukano</h2>
+<div class="cards" id="cards"></div>
+
+<h2>Styl „Contact”: ciągi z dwóch symboli</h2>
+<p class="muted">„Najdłuższy {0,1}” = najdłuższy ciąg kolejnych cyfr złożony wyłącznie z 0 i 1. „Oczekiwane” = średnia długość najdłuższego takiego ciągu w losowych cyfrach tej samej długości (przybliżenie dla najdłuższej serii sukcesów).</p>
+<div class="wrap"><table id="t_contact"><thead><tr>
+<th>Baza</th><th>Cyfry</th><th>Najdłuższy {0,1}</th><th>Pozycja</th><th>Półpierwsza?</th><th>Oczekiwane ± sd</th><th>Ciąg</th><th>Najdłuższy dowolna para</th><th>Symbole</th><th>Pozycja</th>
+</tr></thead><tbody></tbody></table></div>
+
+<h2>Zapis binarny π</h2>
+<div class="wrap"><table id="t_bin"><thead><tr><th class="l">Test</th><th>Najdłuższy</th><th>Pozycja (bit)</th><th>Oczekiwane ± sd</th><th class="l">Fragment</th></tr></thead><tbody></tbody></table></div>
+
+<h2>„Prawie Contact”: najgęstsze okna z cyfr {0,1}</h2>
+<div class="wrap"><table id="t_near"><thead><tr><th>Baza</th><th>Okno W</th><th>Najwięcej {0,1}</th><th>Udział</th><th>Oczekiwany udział</th><th>Pozycja</th><th>z</th><th>log10 P(jedno okno)</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Bloki o długości półpierwszej (bazy 10 i 11): czysto dwusymbolowe i tolerancja</h2>
+<p class="muted">„Obce cyfry” = cyfry spoza dwóch najczęstszych symboli w bloku (0 = blok czysto dwusymbolowy jak w powieści).</p>
+<div class="wrap"><table id="t_blocks"><thead><tr><th>Baza</th><th>Siatka</th><th>Długość</th><th>Półpierwsza</th><th>Okien</th><th>Czyste 2-symbolowe (π)</th><th>Losowo</th><th>Oczekiwane czyste, log10 (górne)</th><th>Min. obcych cyfr (π)</th><th>Losowo</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Rastry najlepszych kandydatów</h2>
+<p class="muted">„corr” = korelacja z szablonem okręgu (1 = idealny okrąg). Dla rastrów binarnych podajemy też najlepszy wynik dla losowych bitów przy tej samej liczbie okien.</p>
+<div class="grid" id="rasters"></div>
+
+<h2>Demo kwantowe (symboliczne): algorytm Grovera na symulatorze</h2>
+<p class="muted">Lokalny symulator Qiskit Aer szuka krótkiego wzorca bitów w małym oknie zapisu binarnego π. Wyrocznia to klasyczna tablica trafień zakodowana jako faza – to demonstracja, nie przewaga kwantowa. Prawdziwy sprzęt kwantowy nie daje tu praktycznej korzyści.</p>
+<div id="grover" class="muted">–</div>
+
+<h2>Co mówi powieść, a co matematyka</h2>
+<ul class="muted">
+<li><b>Powieść („Contact”, 1985, ostatni rozdział):</b> w zapisie π w <b>bazie 11</b>, około 10<sup>20</sup> cyfr po przecinku, pojawia się bardzo długi ciąg samych 0 i 1; jego długość jest iloczynem <b>jedenastu</b> liczb pierwszych; po ułożeniu w kwadratowy raster jedynki rysują okrąg na tle zer.</li>
+<li><b>Uwaga matematyczna:</b> iloczyn 11 liczb pierwszych nie może być kwadratem doskonałym, więc „kwadratowy raster” w powieści to licencja literacka (chyba że czynniki się powtarzają w parach).</li>
+<li><b>Skala:</b> najmniejszy iloczyn 11 liczb pierwszych to 2<sup>11</sup> = 2048. Ciąg 2048 cyfr złożony tylko z 0 i 1 w bazie 11 ma prawdopodobieństwo (2/11)<sup>2048</sup> ≈ 10<sup>−1516</sup> na jedną pozycję. Nasze zbiory danych (≤ ~10<sup>9</sup> cyfr) są o wiele rzędów wielkości za małe, by taki wzór mógł się pojawić – szukamy więc krótszych odpowiedników i porównujemy je z losowością.</li>
+</ul>
+<p class="muted">Narzędzia: Python + gmpy2 (MPFR) + numpy. Tylko darmowe narzędzia i dane.</p>
+</main>
+<script>
+const fmt=n=>n==null?'–':Number(n).toLocaleString('pl-PL');
+const yn=b=>b==null?'–':(b?'tak':'nie');
+fetch('data.json').then(r=>r.json()).then(d=>{
+ document.getElementById('upd').textContent=d.updated||'–';
+ const c=document.getElementById('cards');
+ const D=d.digits||{};
+ [['Baza 2 (bity)',D.base2_bits],['Baza 10',D.base10_digits],['Baza 11',D.base11_digits]].forEach(([k,v])=>{
+  const e=document.createElement('div');e.className='card';e.innerHTML=`<span class="muted">${k}</span><b>${fmt(v)}</b>`;c.appendChild(e);});
+ const tb=document.querySelector('#t_contact tbody');
+ (d.contact||[]).forEach(r=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${r.base}</td><td>${fmt(r.digits)}</td><td>${r.pair01_longest??'–'}</td><td>${fmt(r.pair01_pos)}</td><td>${yn(r.pair01_semiprime)}</td><td>${r.pair01_expected} ± ${r.pair01_sd}</td><td><code>${r.pair01_digits||''}</code></td><td>${r.anypair_longest??'–'}</td><td>${(r.anypair_symbols||[]).join(',')}</td><td>${fmt(r.anypair_pos)}</td>`;tb.appendChild(tr);});
+ const tbb=document.querySelector('#t_bin tbody');
+ const B=d.binary||{};
+ if(B.runs){Object.entries(B.runs).forEach(([k,v])=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="l">Seria samych ${k}</td><td>${v.longest}</td><td>${fmt(v.pos)}</td><td>${v.expected} ± ${v.sd}</td><td class="l"></td>`;tbb.appendChild(tr);});}
+ (B.ascii||[]).forEach(a=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="l">Drukowalny ASCII ${a.width}-bit (wszystkie przesunięcia bitowe)</td><td>${a.best_len} znaków</td><td>${fmt(a.bit_pos)}</td><td>${a.expected_single} (1 przesunięcie) … ≤ ${a.expected_all_upper} (wszystkie)</td><td class="l"><code>${(a.best_text||'').replace(/</g,'&lt;')}</code></td>`;tbb.appendChild(tr);});
+ const tn=document.querySelector('#t_near tbody');
+ (d.near_contact||[]).forEach(w=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${w.base}</td><td>${w.W}</td><td>${w.best_count_01}</td><td>${w.best_fraction}</td><td>${w.expected_fraction}</td><td>${fmt(w.pos)}</td><td>${w.z??'–'}</td><td>${w.log10_p_single_window_ge??'–'}</td>`;tn.appendChild(tr);});
+ const tk=document.querySelector('#t_blocks tbody');
+ (d.blocks||[]).forEach(k=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${k.base}</td><td>${k.shape.join('×')}</td><td>${k.len}</td><td>${yn(k.semiprime)}</td><td>${fmt(k.windows)}</td><td>${k.pure_two_symbol_blocks}</td><td>${(k.random_pure_two_symbol_blocks||[]).join(', ')}</td><td>${k.log10_expected_pure_blocks_indep_upper??'–'}</td><td>${k.min_foreign_digits??'–'}</td><td>${(k.random_min_foreign||[]).join(', ')}</td>`;tk.appendChild(tr);});
+ const G=d.grover;
+ if(G){const el=document.getElementById('grover');
+  const rows=(G.histogram_top10||[]).slice(0,6).map(h=>`<tr><td>${h.offset}</td><td>${fmt(h.bit_pos_1based)}</td><td>${h.count}</td><td>${h.prob}</td><td>${h.marked?'tak':''}</td></tr>`).join('');
+  el.innerHTML=`<p>${G.simulator}. Okno: ${G.window_bits} bitów od bitu ${fmt(G.window_start_bit_1based)}: <code>${G.window}</code><br>Wzorzec: <code>${G.pattern}</code> · kubity indeksu: ${G.index_qubits} · iteracje Grovera: ${G.grover_iterations}</p>
+  <p>Klasycznie znalezione przesunięcia (0-based): <b>${(G.classical_matches_offsets_0based||[]).join(', ')}</b> (bity ${ (G.classical_matches_bit_positions_1based||[]).join(', ')})<br>
+  Grover wzmocnił przesunięcia: <b>${(G.grover_amplified_offsets_0based||[]).join(', ')}</b> · prawdopodobieństwo sukcesu ${(G.grover_success_probability*100).toFixed(2)}% · zgodność z klasyką: <b>${G.agree?'tak':'nie'}</b></p>
+  <div class="wrap"><table><thead><tr><th>Przesunięcie</th><th>Bit π</th><th>Pomiary</th><th>Prawd.</th><th>Trafienie</th></tr></thead><tbody>${rows}</tbody></table></div>`;}
+ const g=document.getElementById('rasters');
+ (d.rasters||[]).forEach(r=>{const f=document.createElement('figure');
+  let extra = r.random_corr_mean!=null?` · losowo: śr. ${r.random_corr_mean}, max ${r.random_corr_max}`:'';
+  if(r.source) extra += ` · <span class="tag">${r.source}</span>`;
+  if(r.exact_grid===false) extra += ' · prefiks ciągu';
+  f.innerHTML=`<img src="${r.png}" alt="raster"><figcaption><span class="tag">baza ${r.base}</span> poz. ${fmt(r.pos)}, dł. ${fmt(r.len)}, siatka ${r.grid?r.grid.join('×'):'–'}, półpierwsza: ${yn(r.semiprime)}<br>corr = ${r.circle_corr}${extra}</figcaption>`;
+  g.appendChild(f);});
+ if(!(d.rasters||[]).length){g.innerHTML='<p class="muted">Brak rastrów.</p>';}
+});
+</script>
+</body></html>
